@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Cutie Pie 🩷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#ffe1ea;
+    --pink:#ff9ebb;
+    --rose:#e0507a;
+    --deep:#7a2144;
+    --cream:#fff6f2;
+    --gold:#f3c96b;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;padding:0;min-height:100%;
+    background:linear-gradient(160deg,var(--cream) 0%,var(--blush) 55%,#ffd0de 100%);
+    font-family:'Quicksand',sans-serif;
+    color:var(--deep);
+    overflow-x:hidden;
+  }
+  .stage{
+    min-height:100vh;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    padding:32px 20px 60px;
+    text-align:center;
+    position:relative;
+  }
+  .stage.active{display:flex;}
+
+  h1,h2{
+    font-family:'Dancing Script',cursive;
+    color:var(--rose);
+    margin:0 0 12px;
+    line-height:1.15;
+  }
+  h1{font-size:clamp(2.4rem,9vw,4rem);}
+  h2{font-size:clamp(1.8rem,7vw,2.6rem);}
+  p{font-size:1.05rem;max-width:420px;margin:0 auto;line-height:1.55;}
+
+  .eyebrow{
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-size:.72rem;
+    font-weight:700;
+    color:var(--rose);
+    opacity:.75;
+    margin-bottom:6px;
+  }
+
+  button{
+    font-family:'Quicksand',sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    border:none;
+    border-radius:999px;
+    padding:14px 34px;
+    background:var(--rose);
+    color:#fff;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(224,80,122,.35);
+    transition:transform .15s ease, box-shadow .15s ease;
+    margin-top:26px;
+  }
+  button:active{transform:scale(.96);}
+  button:hover{box-shadow:0 10px 26px rgba(224,80,122,.45);}
+  button.ghost{
+    background:transparent;
+    color:var(--rose);
+    border:2px solid var(--rose);
+    box-shadow:none;
+  }
+
+  /* Floating hearts background */
+  .heart{
+    position:fixed;
+    bottom:-40px;
+    font-size:1.4rem;
+    opacity:.85;
+    pointer-events:none;
+    animation:floatUp linear forwards;
+    z-index:0;
+  }
+  @keyframes floatUp{
+    to{ transform:translateY(-110vh) rotate(25deg); opacity:0; }
+  }
+
+  /* Stage 1 */
+  .locket{
+    font-size:4.2rem;
+    animation:pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.12);}
+  }
+
+  /* Quiz stage */
+  .quiz-card{
+    background:#fff;
+    border-radius:24px;
+    padding:28px 24px;
+    max-width:400px;
+    width:100%;
+    box-shadow:0 16px 40px rgba(122,33,68,.14);
+    position:relative;
+    z-index:1;
+  }
+  .progress-dots{
+    display:flex;gap:8px;justify-content:center;margin-bottom:18px;
+  }
+  .dot{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--blush);
+    transition:background .2s ease, transform .2s ease;
+  }
+  .dot.done{background:var(--rose); transform:scale(1.15);}
+
+  .option{
+    display:block;
+    width:100%;
+    text-align:left;
+    background:var(--cream);
+    border:2px solid transparent;
+    border-radius:14px;
+    padding:13px 16px;
+    margin-top:10px;
+    font-weight:600;
+    color:var(--deep);
+    cursor:pointer;
+    font-size:.98rem;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .option:hover{border-color:var(--pink);}
+  .option.chosen{background:var(--pink);color:#fff;border-color:var(--rose);}
+
+  .response{
+    margin-top:16px;
+    font-style:italic;
+    color:var(--rose);
+    font-size:.95rem;
+    min-height:1.2em;
+  }
+
+  /* Cake stage */
+  .cake-wrap{
+    position:relative;
+    z-index:1;
+    margin-top:10px;
+  }
+  .cake{
+    font-size:5.5rem;
+    line-height:1;
+    position:relative;
+    display:inline-block;
+  }
+  .flame{
+    position:absolute;
+    top:-6px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:1.6rem;
+    animation:flicker 1s ease-in-out infinite alternate;
+    cursor:pointer;
+  }
+  @keyframes flicker{
+    0%{transform:translateX(-50%) scale(1) rotate(-2deg);}
+    100%{transform:translateX(-50%) scale(1.15) rotate(2deg);}
+  }
+  .flame.out{
+    animation:none;
+    opacity:0;
+    pointer-events:none;
+  }
+  .blow-hint{
+    font-size:.85rem;
+    color:var(--rose);
+    opacity:.8;
+    margin-top:8px;
+  }
+
+  /* Reveal */
+  .reveal-card{
+    background:#fff;
+    border-radius:26px;
+    padding:34px 26px;
+    max-width:440px;
+    box-shadow:0 20px 50px rgba(122,33,68,.18);
+    position:relative;
+    z-index:1;
+    display:none;
+  }
+  .reveal-card.show{display:block; animation:pop .5s ease;}
+  @keyframes pop{
+    0%{transform:scale(.85);opacity:0;}
+    100%{transform:scale(1);opacity:1;}
+  }
+  .signature{
+    margin-top:18px;
+    font-family:'Dancing Script',cursive;
+    font-size:1.5rem;
+    color:var(--rose);
+  }
+
+  .confetti{
+    position:fixed;
+    top:-20px;
+    z-index:2;
+    pointer-events:none;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{
+    to{ transform:translateY(110vh) rotate(360deg); opacity:.9; }
+  }
+
+  .footer-note{
+    margin-top:30px;
+    font-size:.8rem;
+    color:var(--rose);
+    opacity:.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- STAGE 0: Welcome -->
+<div class="stage active" id="stage0">
+  <div class="eyebrow">A little something for</div>
+  <div class="locket">🩷</div>
+  <h1>Cutie Pie</h1>
+  <p>Before the birthday surprise begins, come play a tiny game with me — three questions, one candle, and a message I've been saving for you.</p>
+  <button onclick="goTo('stage1')">Start ✨</button>
+</div>
+
+<!-- STAGE 1: Quiz -->
+<div class="stage" id="stage1">
+  <div class="quiz-card">
+    <div class="progress-dots" id="dots">
+      <div class="dot" data-i="0"></div>
+      <div class="dot" data-i="1"></div>
+      <div class="dot" data-i="2"></div>
+    </div>
+    <h2 id="qTitle">Question</h2>
+    <p id="qText" style="margin-bottom:6px;"></p>
+    <div id="optionsWrap"></div>
+    <div class="response" id="qResponse"></div>
+  </div>
+</div>
+
+<!-- STAGE 2: Cake -->
+<div class="stage" id="stage2">
+  <div class="eyebrow">Almost there</div>
+  <h2>Make a wish, Cutie Pie</h2>
+  <div class="cake-wrap">
+    <div class="cake">🎂<span class="flame" id="flame" onclick="blowCandle()">🕯️</span></div>
+  </div>
+  <div class="blow-hint" id="blowHint">tap the candle to blow it out</div>
+</div>
+
+<!-- STAGE 3: Reveal -->
+<div class="stage" id="stage3">
+  <div class="reveal-card" id="revealCard">
+    <div class="eyebrow">Happy Birthday</div>
+    <h1 style="font-size:2.4rem;">My Cutie Pie 🩷</h1>
+    <p id="finalMessage"></p>
+    <div class="signature">forever your favorite person, always ✨</div>
+  </div>
+  <button class="ghost" style="margin-top:26px;" onclick="restart()">Play again</button>
+</div>
+
+<script>
+const stages = ['stage0','stage1','stage2','stage3'];
+function goTo(id){
+  stages.forEach(s=>document.getElementById(s).classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+/* Floating background hearts */
+function spawnHeart(){
+  const el = document.createElement('div');
+  el.className = 'heart';
+  el.textContent = ['🩷','💗','💕','✨'][Math.floor(Math.random()*4)];
+  el.style.left = Math.random()*100+'vw';
+  el.style.fontSize = (1 + Math.random()*1.4)+'rem';
+  const duration = 6 + Math.random()*5;
+  el.style.animationDuration = duration+'s';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), duration*1000);
+}
+setInterval(spawnHeart, 700);
+
+/* Quiz */
+const questions = [
+  {
+    title: "Question 1 of 3",
+    text: "What's my favorite thing to do with you?",
+    options: ["Talk for hours about nothing", "Cuddle and watch movies", "Both, always both"],
+    response: "Correct answer either way — any time with you is my favorite kind of time 🩷"
+  },
+  {
+    title: "Question 2 of 3",
+    text: "How much do I love you today?",
+    options: ["A little", "A lot", "More than yesterday"],
+    response: "That's the trick — it's always more than yesterday, and it keeps growing 💗"
+  },
+  {
+    title: "Question 3 of 3",
+    text: "What am I most excited for this year?",
+    options: ["More memories with you", "Celebrating every little win of yours", "All of it, honestly"],
+    response: "Every single reason. Here's to another year of us ✨"
+  }
+];
+let qIndex = 0;
+
+function renderQuestion(){
+  const q = questions[qIndex];
+  document.getElementById('qTitle').textContent = q.title;
+  document.getElementById('qText').textContent = q.text;
+  document.getElementById('qResponse').textContent = '';
+  const wrap = document.getElementById('optionsWrap');
+  wrap.innerHTML = '';
+  q.options.forEach(opt=>{
+    const b = document.createElement('button');
+    b.className='option';
+    b.textContent = opt;
+    b.onclick = ()=>selectOption(b, q.response);
+    wrap.appendChild(b);
+  });
+  document.querySelectorAll('.dot').forEach((d,i)=>{
+    d.classList.toggle('done', i < qIndex);
+  });
+}
+
+function selectOption(btn, response){
+  document.querySelectorAll('.option').forEach(o=>{o.classList.remove('chosen'); o.disabled=true;});
+  btn.classList.add('chosen');
+  document.getElementById('qResponse').textContent = response;
+  setTimeout(()=>{
+    qIndex++;
+    if(qIndex < questions.length){
+      renderQuestion();
+    } else {
+      goTo('stage2');
+    }
+  }, 1400);
+}
+
+/* Cake */
+function blowCandle(){
+  const flame = document.getElementById('flame');
+  if(flame.classList.contains('out')) return;
+  flame.classList.add('out');
+  document.getElementById('blowHint').textContent = "yay! 🎉 your wish is on its way...";
+  burstConfetti();
+  setTimeout(()=>{
+    goTo('stage3');
+    showFinal();
+  }, 1300);
+}
+
+/* Confetti */
+function burstConfetti(){
+  const colors = ['#ff9ebb','#f3c96b','#e0507a','#fff','#ffd1dc'];
+  for(let i=0;i<60;i++){
+    setTimeout(()=>{
+      const c = document.createElement('div');
+      c.className='confetti';
+      c.style.left = Math.random()*100+'vw';
+      c.style.width = c.style.height = (6+Math.random()*6)+'px';
+      c.style.background = colors[Math.floor(Math.random()*colors.length)];
+      c.style.borderRadius = Math.random()>0.5 ? '50%' : '2px';
+      c.style.animationDuration = (2.2+Math.random()*1.6)+'s';
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(), 4000);
+    }, i*20);
+  }
+}
+
+const finalMessages = [
+  "You make every ordinary day feel like a celebration. Today it's official — the whole world gets to celebrate you too. Happy Birthday, my Cutie Pie. I love you more than any message could ever say. 🩷"
+];
+function showFinal(){
+  document.getElementById('finalMessage').textContent = finalMessages[0];
+  const card = document.getElementById('revealCard');
+  card.classList.add('show');
+  burstConfetti();
+}
+
+function restart(){
+  qIndex = 0;
+  document.getElementById('flame').classList.remove('out');
+  document.getElementById('blowHint').textContent = 'tap the candle to blow it out';
+  document.getElementById('revealCard').classList.remove('show');
+  renderQuestion();
+  goTo('stage0');
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
